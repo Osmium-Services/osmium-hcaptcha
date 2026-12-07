@@ -39,6 +39,6 @@ class HcaptchaHooks
         static $count = 0;
         $count++;
 
-        return HcaptchaWidget::html(siteKey: (string) $config->siteKey, callbackId: \preg_replace('/[^A-Za-z0-9]/', '', (string) ($payload['form'] ?? '')) . $count, nonce: (\class_exists(\Osmium\Core\Security::class) ? \Osmium\Core\Security::requestNonce() : \Osmium\Core\OsmiumSecurity::requestNonce()));
+        return HcaptchaWidget::html(siteKey: (string) $config->siteKey, callbackId: \preg_replace('/[^A-Za-z0-9]/', '', (string) ($payload['form'] ?? '')) . $count, nonce: \Osmium\Core\Security::requestNonce());
     }
 }
