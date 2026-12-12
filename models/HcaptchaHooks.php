@@ -14,7 +14,7 @@ class HcaptchaHooks
      * form.verify: true when hCaptcha passed the visitor, false when it did not or sent no token, null when this
      * service is off or hCaptcha could not be asked (the form then relies on its own checks).
      *
-     * @param array{form: string, post: array, dataSource: object} $payload
+     * @param array{form: string, post: array<string, mixed>, dataSource: object} $payload
      */
     public static function verify(array $payload): ?bool
     {

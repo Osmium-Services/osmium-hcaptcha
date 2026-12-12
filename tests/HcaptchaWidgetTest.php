@@ -14,6 +14,7 @@ require_once __DIR__ . '/../models/HcaptchaWidget.php';
  */
 final class HcaptchaWidgetTest extends TestCase
 {
+    /** @param array<string, string> $changes */
     private function html(array $changes = []): string
     {
         $args = \array_merge(['siteKey' => 'KEY-1', 'callbackId' => 'reviews1', 'nonce' => 'abc123'], $changes);
