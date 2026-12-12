@@ -17,9 +17,11 @@ class HcaptchaConfig
 {
     private const SITEVERIFY_URL = 'https://api.hcaptcha.com/siteverify';
 
+    /** @var \stdClass|null */
     private static ?object $config = null;
     private static string $configPath = 'app/config/services/hcaptcha.json.php';
 
+    /** @return \stdClass */
     public static function get(): object
     {
         $configLoaded = self::$config !== null;
@@ -32,6 +34,12 @@ class HcaptchaConfig
         }
 
         $content = \file_get_contents(self::$configPath);
+        $unreadable = $content === false;
+        if ($unreadable) {
+            self::$config = self::defaults();
+            return self::$config;
+        }
+
         $jsonStart = \strpos(haystack: $content, needle: '{');
 
         $noJsonFound = $jsonStart === false;
@@ -42,7 +50,9 @@ class HcaptchaConfig
 
         $decoded = \json_decode(\substr(string: $content, offset: $jsonStart));
 
-        self::$config = $decoded->hcaptcha ?? self::defaults();
+        /** @var \stdClass $loaded */
+        $loaded = $decoded->hcaptcha ?? self::defaults();
+        self::$config = $loaded;
 
         return self::$config;
     }
@@ -83,7 +93,10 @@ class HcaptchaConfig
         return $outcome;
     }
 
-    /** @return ?array<string, mixed> hCaptcha's decoded answer, or null when it could not be asked */
+    /**
+     * @param \stdClass $config
+     * @return ?array<string, mixed> hCaptcha's decoded answer, or null when it could not be asked
+     */
     private static function askHcaptcha(object $config, string $token): ?array
     {
         $fields = [
@@ -116,6 +129,7 @@ class HcaptchaConfig
         return \is_array($decoded) ? $decoded : null;
     }
 
+    /** @return \stdClass */
     private static function defaults(): object
     {
         return (object) [
