@@ -17,16 +17,6 @@ use Osmium\Services\Hcaptcha\Models\HcaptchaConfig;
 class HcaptchaController extends AdminController
 {
     private const CONFIG_FILE_PATH = 'app/config/services/hcaptcha.json.php';
-    private const DEFAULT_CONFIG = <<<'JSON'
-        <?php exit(); ?>
-        {
-            "hcaptcha": {
-                "enabled": false,
-                "siteKey": "",
-                "secretKey": ""
-            }
-        }
-        JSON;
 
     public function index(): void
     {
